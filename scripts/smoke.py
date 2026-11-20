@@ -16,7 +16,7 @@ def smoke(temp):
     # from which the CLI could discover workspace skills even without a plugin.
     archive = temp / "bundle.tar.gz"
     subprocess.run(
-        ["git", "archive", "--format=tar.gz", f"--prefix={PLUGIN}/", "-o", archive, "HEAD"],
+        ["git", "archive", "--format=tar.gz", f"--prefix={PLUGIN}/", "-o", archive, "HEAD^{tree}"],
         cwd=ROOT, check=True,
     )
     with tarfile.open(archive) as bundle:

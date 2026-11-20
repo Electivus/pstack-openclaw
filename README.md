@@ -9,7 +9,7 @@ Em uma máquina com acesso ao repositório privado e ao OpenClaw (testado em **2
 ```sh
 git clone https://github.com/Electivus/pstack-openclaw.git
 cd pstack-openclaw
-git archive --prefix=pstack-openclaw/ --format=tar.gz -o ../pstack-openclaw.tar.gz HEAD
+git archive --prefix=pstack-openclaw/ --format=tar.gz -o ../pstack-openclaw.tar.gz 'HEAD^{tree}'
 openclaw plugins install --force --accept-capabilities ../pstack-openclaw.tar.gz
 openclaw plugins inspect pstack-openclaw
 openclaw skills info poteto-mode
