@@ -41,9 +41,19 @@ Inclui as **58 skills** principais (24 de princípios) e as **3 do Benny**, os p
 
 ## Sessões visíveis e aprendizado
 
-Toda delegação do port usa `sessions_spawn` com `runtime: "subagent"`, `visible: true` e `cleanup: "keep"`. Quem delega mantém a responsabilidade pelo resultado; uma rodada de correções volta à **mesma subsessão**. Para trabalhos independentes que escrevem código, use worktrees do projeto registrado. Veja o [contrato de execução](skills/poteto-mode/references/openclaw.md) para um exemplo.
+Toda delegação do port usa `sessions_spawn` com `runtime: "subagent"`, `visible: true` e `cleanup: "keep"`. Quem conduz o playbook mantém a responsabilidade pelo resultado e lança a revisão independente quando ela cabe. Uma nova rodada usa uma **nova subsessão** por padrão. Retome a anterior só quando depender de estado difícil de transferir, como alterações não commitadas ou um processo ativo. Para trabalhos independentes que escrevem código, use worktrees do projeto registrado. Veja o [contrato de execução](skills/poteto-mode/references/openclaw.md) para um exemplo.
 
 As subsessões visíveis desta versão recebem chaves `:dashboard:`, diferentes das chaves ocultas `:subagent:`. **Podem participar do aprendizado automático** quando o Workshop está disponível e os critérios de revisão são atendidos; uma execução não garante uma nova skill. O retorno à sessão principal inclui o que foi verificado e, se houve uma lição reaproveitável, onde ela já foi registrada. Não há um banco de memória paralelo.
+
+## Perfis isolados
+
+O pacote funciona sem criar agentes automaticamente. Para separar identidades, use os modelos de `SOUL.md` em [agents/profiles](agents/profiles). Cada perfil tem seu próprio workspace e pode ser chamado em uma subsessão visível.
+
+- `poteto-agent` implementa o escopo e verifica o próprio trabalho.
+- `poteto-reviewer` revisa de forma independente, sem editar o projeto. A sessão principal chama uma nova instância quando o playbook exige, o usuário pede ou o risco justifica.
+- O coordenador continua sendo a sessão que recebeu o trabalho. Comment Sicko e os outros papéis são briefs, não perfis adicionais.
+
+Para configurar em outro Gateway, primeiro confira `openclaw agents list --json`. Para cada perfil ausente, prepare um workspace dedicado com o `SOUL.md` correspondente e depois execute `openclaw agents add <id> --workspace <caminho-absoluto> --non-interactive`. Acrescente os dois IDs ao `subagents.allowAgents` do agente coordenador, preservando o que ele já pode delegar e incluindo o próprio ID se ele já delegava a si mesmo. Não copie a alma, a memória ou as credenciais do coordenador para os workspaces dos perfis.
 
 ## Verificar ou atualizar o port
 

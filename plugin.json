@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pstack-openclaw",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenClaw engineering workflows from pstack: visible supervised workers, verifiable handoffs and reusable lessons.",
   "author": { "name": "Electivus" },
   "repository": "https://github.com/Electivus/pstack-openclaw",
