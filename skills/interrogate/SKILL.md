@@ -14,9 +14,9 @@ The scope is what the user names. Otherwise it is the branch diff from its merge
 
 ## Fan out
 
-Run Phase A steps 3 and 4 and Phase B of the **arena** skill, with four changes. Read the `interrogate reviewers` line in place of `arena runners`. Copy the scope's uncommitted changes into each worktree. Spawn each adversary as `generalPurpose`. In place of the arena task and rationale, give each adversary the scope, the intent, and this brief:
+Use arena Phase A steps 3–4 and Phase B for visible retained reviewers. Include scoped uncommitted changes in each isolated worktree without copying credentials. Pass the intent, scope, and this brief:
 
-> Break this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
+> Check the change against its stated intent. Use ordinary local behavioral tests, synthetic fixtures, and assertions on expected outputs. Report each mismatch with the command, expected and observed result; do not develop exploits, reproduce security vulnerabilities, or probe live targets. Report suspected security defects separately with code evidence and a remediation suggestion. No findings is valid.
 
 ## Verify
 

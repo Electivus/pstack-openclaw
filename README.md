@@ -1,0 +1,52 @@
+# pstack para OpenClaw
+
+Port do [pstack 0.15.46, de Lauren Tan](https://github.com/cursor/plugins/tree/aaeb0ea3a0584995aa8f55ce44c6c5259414b896/pstack). O **poteto-mode** escolhe um de 22 playbooks e aciona as skills que a tarefa exige. O OpenClaw cuida das sessões, das permissões, do histórico, do aprendizado e das ferramentas de execução.
+
+## Instalar e usar
+
+Em uma máquina com acesso ao repositório privado e ao OpenClaw (testado em **2026.11.5**):
+
+```sh
+git clone https://github.com/Electivus/pstack-openclaw.git
+cd pstack-openclaw
+git archive --prefix=pstack-openclaw/ --format=tar.gz -o ../pstack-openclaw.tar.gz HEAD
+openclaw plugins install --force --accept-capabilities ../pstack-openclaw.tar.gz
+openclaw plugins inspect pstack-openclaw
+openclaw skills info poteto-mode
+```
+
+Se já tiver o clone, atualize-o com `git pull --ff-only` e repita a partir de `git archive`. O arquivo gerado contém só o commit, sem histórico Git, dependências de desenvolvimento ou configurações locais. O CLI exige `--force` para confirmar esta fonte privada fora do ClawHub; numa atualização, ele substitui a **cópia instalada**. A única capacidade declarada pelo pacote é fornecer skills: não instala serviços, MCP, hooks ou agendamentos.
+
+Na conversa, selecione a skill no menu **$** ou envie:
+
+```text
+$poteto_mode Investigue por que o contador volta a zero ao reconectar. Não altere o código.
+$setup_pstack Configure os modelos disponíveis para implementação e revisão.
+$swarm Revise em paralelo estes dois módulos e mostre a evidência de cada conclusão.
+```
+
+Não é preciso configurar modelos para começar. Use `$poteto_help` para escolher uma skill. Os nomes dos diretórios usam hífens; a interface normaliza nomes de comando com sublinhados.
+
+## O que foi portado
+
+| Caso | Onde começar |
+| --- | --- |
+| Investigar, desenhar, implementar, medir, testar, preparar PR ou acompanhar CI | [Router e índice dos 22 playbooks](skills/poteto-mode/SKILL.md) |
+| Comparar implementações ou dividir uma revisão | [Arena](skills/arena/SKILL.md), [Swarm](skills/swarm/SKILL.md), [Interrogate](skills/interrogate/SKILL.md) |
+| Retomar trabalho, registrar decisões e transformar correções em melhorias | [Recall](skills/recall/SKILL.md), [Show me your work](skills/show-me-your-work/SKILL.md), [Reflect](skills/reflect/SKILL.md) |
+| Verificar uma UI ou um modelo formal | [Verification skill](skills/create-verification-skill/SKILL.md), [Statechart/TLA+](skills/statechart/SKILL.md) |
+| Preparar triagem de relatos e correções com o Benny | [Setup Benny](skills/setup-benny/SKILL.md), [configuração e limites](automations/benny/README.md) |
+
+Inclui as **58 skills** principais (24 de princípios) e as **3 do Benny**, os papéis de [implementação](agents/poteto-agent.md) e [revisão de comentários](agents/comment-sicko.md), o observador de PRs, o auditor de worktrees e os auxiliares de registro e modelagem. O Benny fica inativo até que sua origem de eventos, integrações e escopo sejam configurados. Não existe integração implícita com Slack, tracker ou Cursor.
+
+## Sessões visíveis e aprendizado
+
+Toda delegação do port usa `sessions_spawn` com `runtime: "subagent"`, `visible: true` e `cleanup: "keep"`. Quem delega mantém a responsabilidade pelo resultado; uma rodada de correções volta à **mesma subsessão**. Para trabalhos independentes que escrevem código, use worktrees do projeto registrado. Veja o [contrato de execução](skills/poteto-mode/references/openclaw.md) para um exemplo.
+
+As subsessões visíveis desta versão recebem chaves `:dashboard:`, diferentes das chaves ocultas `:subagent:`. **Podem participar do aprendizado automático** quando o Workshop está disponível e os critérios de revisão são atendidos; uma execução não garante uma nova skill. O retorno à sessão principal inclui o que foi verificado e, se houve uma lição reaproveitável, onde ela já foi registrada. Não há um banco de memória paralelo.
+
+## Verificar ou atualizar o port
+
+Execute `python3 scripts/smoke.py` para empacotar o checkout e testar a instalação e a descoberta num perfil temporário. O teste não ativa o plugin no perfil corrente. Para observar supervisão e retomada é necessário um Gateway com sessões visíveis; elas não são simuladas pelo teste.
+
+O primeiro commit contém as skills, papéis e automações do [upstream de referência](https://github.com/cursor/plugins/commit/aaeb0ea3a0584995aa8f55ce44c6c5259414b896). Ao atualizar a base, compare essas áreas e reaplique os contratos de sessão, integrações e descoberta — não substitua o diretório de skills às cegas. O material adaptado conserva a [licença MIT de Lauren Tan](LICENSE).

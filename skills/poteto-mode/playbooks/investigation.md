@@ -1,5 +1,7 @@
 ### Investigation
 
+Use the [OpenClaw adapter](../references/openclaw.md) for tools and handoffs.
+
 **You own the answer. Plan, route, write.**
 
 Investigation requests are read-only. They produce a cited explanation or a recommendation, not a code change.
