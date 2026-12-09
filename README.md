@@ -1,10 +1,10 @@
 # pstack para OpenClaw
 
-Port do [pstack 0.15.46, de Lauren Tan](https://github.com/cursor/plugins/tree/aaeb0ea3a0584995aa8f55ce44c6c5259414b896/pstack). O **poteto-mode** escolhe um de 22 playbooks e aciona as skills que a tarefa exige. O OpenClaw cuida das sessões, das permissões, do histórico, do aprendizado e das ferramentas de execução.
+Port do [pstack 0.15.51, de Lauren Tan](https://github.com/cursor/plugins/tree/e8c120c934bfba4e95da2644a9fa573181c92bff/pstack). O **poteto-mode** escolhe um de 22 playbooks e aciona as skills que a tarefa exige. O OpenClaw cuida das sessões, das permissões, do histórico, do aprendizado e das ferramentas de execução.
 
 ## Instalar e usar
 
-Em uma máquina com acesso ao repositório privado e ao OpenClaw (testado em **2026.11.5**):
+O repositório é público. Em uma máquina com o OpenClaw (testado em **2026.12.5**):
 
 ```sh
 git clone https://github.com/Electivus/pstack-openclaw.git
@@ -15,7 +15,7 @@ openclaw plugins inspect pstack-openclaw
 openclaw skills info poteto-mode
 ```
 
-Se já tiver o clone, atualize-o com `git pull --ff-only` e repita a partir de `git archive`. O arquivo gerado contém só o commit, sem histórico Git, dependências de desenvolvimento ou configurações locais. O CLI exige `--force` para confirmar esta fonte privada fora do ClawHub; numa atualização, ele substitui a **cópia instalada**. A única capacidade declarada pelo pacote é fornecer skills: não instala serviços, MCP, hooks ou agendamentos.
+Se já tiver o clone, atualize-o com `git pull --ff-only` e repita a partir de `git archive`. Empacote a **árvore** com `git archive`, não o tarball que o GitHub gera para um commit ou release: esse tarball traz um cabeçalho PAX global que o OpenClaw recusa. O arquivo gerado contém só o commit, sem histórico Git, dependências de desenvolvimento ou configurações locais. O CLI exige `--force` para confirmar esta fonte local fora do ClawHub; numa atualização, ele substitui a **cópia instalada**. A única capacidade declarada pelo pacote é fornecer skills: não instala serviços, MCP, hooks ou agendamentos.
 
 Na conversa, selecione a skill no menu **$** ou envie:
 
@@ -34,10 +34,11 @@ Não é preciso configurar modelos para começar. Use `$poteto_help` para escolh
 | Investigar, desenhar, implementar, medir, testar, preparar PR ou acompanhar CI | [Router e índice dos 22 playbooks](skills/poteto-mode/SKILL.md) |
 | Comparar implementações ou dividir uma revisão | [Arena](skills/arena/SKILL.md), [Swarm](skills/swarm/SKILL.md), [Interrogate](skills/interrogate/SKILL.md) |
 | Retomar trabalho, registrar decisões e transformar correções em melhorias | [Recall](skills/recall/SKILL.md), [Show me your work](skills/show-me-your-work/SKILL.md), [Reflect](skills/reflect/SKILL.md) |
-| Verificar uma UI ou um modelo formal | [Verification skill](skills/create-verification-skill/SKILL.md), [Statechart/TLA+](skills/statechart/SKILL.md) |
+| Verificar uma UI, um modelo formal ou uma prova | [Verification skill](skills/create-verification-skill/SKILL.md), [Statechart (TLA+ e Lean 4)](skills/statechart/SKILL.md) |
+| Achar os termos certos para o problema ou enxugar instruções para agentes | [Reframe](skills/reframe/SKILL.md), [No prose](skills/no-prose/SKILL.md) |
 | Preparar triagem de relatos e correções com o Benny | [Setup Benny](skills/setup-benny/SKILL.md), [configuração e limites](automations/benny/README.md) |
 
-Inclui as **58 skills** principais (24 de princípios) e as **3 do Benny**, os papéis de [implementação](agents/poteto-agent.md) e [revisão de comentários](agents/comment-sicko.md), o observador de PRs, o auditor de worktrees e os auxiliares de registro e modelagem. O Benny fica inativo até que sua origem de eventos, integrações e escopo sejam configurados. Não existe integração implícita com Slack, tracker ou Cursor.
+Inclui as **60 skills** principais (24 de princípios) e as **3 do Benny**, os papéis de [implementação](agents/poteto-agent.md) e [revisão de comentários](agents/comment-sicko.md), o observador de PRs, o auditor de worktrees e os auxiliares de registro e modelagem. O Benny fica inativo até que sua origem de eventos, integrações e escopo sejam configurados. Não existe integração implícita com Slack, tracker ou Cursor.
 
 ## Sessões visíveis e aprendizado
 
@@ -59,4 +60,4 @@ Para configurar em outro Gateway, primeiro confira `openclaw agents list --json`
 
 Execute `python3 scripts/smoke.py` para empacotar o checkout e testar a instalação e a descoberta num perfil temporário. O teste não ativa o plugin no perfil corrente. Para observar supervisão e retomada é necessário um Gateway com sessões visíveis; elas não são simuladas pelo teste.
 
-O primeiro commit contém as skills, papéis e automações do [upstream de referência](https://github.com/cursor/plugins/commit/aaeb0ea3a0584995aa8f55ce44c6c5259414b896). Ao atualizar a base, compare essas áreas e reaplique os contratos de sessão, integrações e descoberta — não substitua o diretório de skills às cegas. O material adaptado conserva a [licença MIT de Lauren Tan](LICENSE).
+O commit de importação trouxe as skills, papéis e automações do pstack 0.15.46 ([aaeb0ea](https://github.com/cursor/plugins/commit/aaeb0ea3a0584995aa8f55ce44c6c5259414b896)); a base atual é o [upstream de referência](https://github.com/cursor/plugins/commit/e8c120c934bfba4e95da2644a9fa573181c92bff), pstack 0.15.51. O port não inclui o guia `docs/` nem o manifesto `.cursor-plugin` do upstream. Ao atualizar a base, compare essas áreas e reaplique os contratos de sessão, integrações e descoberta — não substitua o diretório de skills às cegas. O material adaptado conserva a [licença MIT de Lauren Tan](LICENSE).
